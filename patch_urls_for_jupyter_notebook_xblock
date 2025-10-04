@@ -1,0 +1,2146 @@
+diff --git i/cms/urls.py w/cms/urls.py
+index 806889f9c9..ff739c97ab 100644
+--- i/cms/urls.py
++++ w/cms/urls.py
+@@ -16,13 +16,17 @@ import openedx.core.djangoapps.lang_pref.views
+ from cms.djangoapps.contentstore import views as contentstore_views
+ from cms.djangoapps.contentstore.views.organization import OrganizationListView
+ from openedx.core.apidocs import api_info
+-from openedx.core.djangoapps.password_policy import compliance as password_policy_compliance
+-from openedx.core.djangoapps.password_policy.forms import PasswordPolicyAwareAdminAuthForm
++from openedx.core.djangoapps.password_policy import (
++    compliance as password_policy_compliance,
++)
++from openedx.core.djangoapps.password_policy.forms import (
++    PasswordPolicyAwareAdminAuthForm,
++)
+ from openedx.core import toggles as core_toggles
+ 
+ 
+ django_autodiscover()
+-admin.site.site_header = _('Studio Administration')
++admin.site.site_header = _("Studio Administration")
+ admin.site.site_title = admin.site.site_header
+ 
+ if password_policy_compliance.should_enforce_compliance_on_login():
+@@ -35,266 +39,476 @@ handler404 = contentstore_views.render_404
+ handler500 = contentstore_views.render_500
+ 
+ # Pattern to match a course key or a library key
+-COURSELIKE_KEY_PATTERN = r'(?P<course_key_string>({}|{}))'.format(
+-    r'[^/]+/[^/]+/[^/]+', r'[^/:]+:[^/+]+\+[^/+]+(\+[^/]+)?'
++COURSELIKE_KEY_PATTERN = r"(?P<course_key_string>({}|{}))".format(
++    r"[^/]+/[^/]+/[^/]+", r"[^/:]+:[^/+]+\+[^/+]+(\+[^/]+)?"
+ )
+ 
+ # Pattern to match a library key only
+-LIBRARY_KEY_PATTERN = r'(?P<library_key_string>library-v1:[^/+]+\+[^/+]+)'
++LIBRARY_KEY_PATTERN = r"(?P<library_key_string>library-v1:[^/+]+\+[^/+]+)"
+ 
+ urlpatterns = [
+-    url(r'', include('openedx.core.djangoapps.user_authn.urls_common')),
+-    url(r'', include('common.djangoapps.student.urls')),
+-    url(r'^transcripts/upload$', contentstore_views.upload_transcripts, name='upload_transcripts'),
+-    url(r'^transcripts/download$', contentstore_views.download_transcripts, name='download_transcripts'),
+-    url(r'^transcripts/check$', contentstore_views.check_transcripts, name='check_transcripts'),
+-    url(r'^transcripts/choose$', contentstore_views.choose_transcripts, name='choose_transcripts'),
+-    url(r'^transcripts/replace$', contentstore_views.replace_transcripts, name='replace_transcripts'),
+-    url(r'^transcripts/rename$', contentstore_views.rename_transcripts, name='rename_transcripts'),
+-    url(r'^preview/xblock/(?P<usage_key_string>.*?)/handler/(?P<handler>[^/]*)(?:/(?P<suffix>.*))?$',
+-        contentstore_views.preview_handler, name='preview_handler'),
+-    url(r'^xblock/(?P<usage_key_string>.*?)/handler/(?P<handler>[^/]*)(?:/(?P<suffix>.*))?$',
+-        contentstore_views.component_handler, name='component_handler'),
+-    url(r'^xblock/resource/(?P<block_type>[^/]*)/(?P<uri>.*)$',
+-        openedx.core.djangoapps.common_views.xblock.xblock_resource, name='xblock_resource_url'),
+-    url(r'', include('openedx.core.djangoapps.xblock.rest_api.urls', namespace='xblock_api')),
+-    url(r'^not_found$', contentstore_views.not_found, name='not_found'),
+-    url(r'^server_error$', contentstore_views.server_error, name='server_error'),
+-    url(r'^organizations$', OrganizationListView.as_view(), name='organizations'),
+-
++    url(r"", include("openedx.core.djangoapps.user_authn.urls_common")),
++    url(r"", include("common.djangoapps.student.urls")),
++    url(
++        r"^transcripts/upload$",
++        contentstore_views.upload_transcripts,
++        name="upload_transcripts",
++    ),
++    url(
++        r"^transcripts/download$",
++        contentstore_views.download_transcripts,
++        name="download_transcripts",
++    ),
++    url(
++        r"^transcripts/check$",
++        contentstore_views.check_transcripts,
++        name="check_transcripts",
++    ),
++    url(
++        r"^transcripts/choose$",
++        contentstore_views.choose_transcripts,
++        name="choose_transcripts",
++    ),
++    url(
++        r"^transcripts/replace$",
++        contentstore_views.replace_transcripts,
++        name="replace_transcripts",
++    ),
++    url(
++        r"^transcripts/rename$",
++        contentstore_views.rename_transcripts,
++        name="rename_transcripts",
++    ),
++    url(
++        r"^preview/xblock/(?P<usage_key_string>.*?)/handler/(?P<handler>[^/]*)(?:/(?P<suffix>.*))?$",
++        contentstore_views.preview_handler,
++        name="preview_handler",
++    ),
++    url(
++        r"^xblock/(?P<usage_key_string>.*?)/handler/(?P<handler>[^/]*)(?:/(?P<suffix>.*))?$",
++        contentstore_views.component_handler,
++        name="component_handler",
++    ),
++    url(
++        r"^xblock/resource/(?P<block_type>[^/]*)/(?P<uri>.*)$",
++        openedx.core.djangoapps.common_views.xblock.xblock_resource,
++        name="xblock_resource_url",
++    ),
++    url(
++        r"",
++        include("openedx.core.djangoapps.xblock.rest_api.urls", namespace="xblock_api"),
++    ),
++    url(r"^not_found$", contentstore_views.not_found, name="not_found"),
++    url(r"^server_error$", contentstore_views.server_error, name="server_error"),
++    url(r"^organizations$", OrganizationListView.as_view(), name="organizations"),
+     # noop to squelch ajax errors
+-    url(r'^event$', contentstore_views.event, name='event'),
+-    url(r'^heartbeat', include('openedx.core.djangoapps.heartbeat.urls')),
+-    url(r'^i18n/', include('django.conf.urls.i18n')),
+-
++    url(r"^event$", contentstore_views.event, name="event"),
++    url(r"^heartbeat", include("openedx.core.djangoapps.heartbeat.urls")),
++    url(r"^i18n/", include("django.conf.urls.i18n")),
+     # User API endpoints
+-    url(r'^api/user/', include('openedx.core.djangoapps.user_api.urls')),
+-
++    url(r"^api/user/", include("openedx.core.djangoapps.user_api.urls")),
+     # Update session view
+-    url(r'^lang_pref/session_language',
++    url(
++        r"^lang_pref/session_language",
+         openedx.core.djangoapps.lang_pref.views.update_session_language,
+-        name='session_language'
+-        ),
+-
++        name="session_language",
++    ),
+     # Darklang View to change the preview language (or dark language)
+-    url(r'^update_lang/', include('openedx.core.djangoapps.dark_lang.urls', namespace='dark_lang')),
+-
++    url(
++        r"^update_lang/",
++        include("openedx.core.djangoapps.dark_lang.urls", namespace="dark_lang"),
++    ),
+     # For redirecting to help pages.
+-    url(r'^help_token/', include('help_tokens.urls')),
+-    url(r'^api/', include('cms.djangoapps.api.urls', namespace='api')),
+-
++    url(r"^help_token/", include("help_tokens.urls")),
++    url(r"^api/", include("cms.djangoapps.api.urls", namespace="api")),
+     # restful api
+-    url(r'^$', contentstore_views.howitworks, name='homepage'),
+-    url(r'^howitworks$', contentstore_views.howitworks, name='howitworks'),
+-    url(r'^signin_redirect_to_lms$', contentstore_views.login_redirect_to_lms, name='login_redirect_to_lms'),
+-    url(r'^request_course_creator$', contentstore_views.request_course_creator, name='request_course_creator'),
+-    url(r'^course_team/{}(?:/(?P<email>.+))?$'.format(COURSELIKE_KEY_PATTERN),
+-        contentstore_views.course_team_handler, name='course_team_handler'),
+-    url(r'^course_info/{}$'.format(settings.COURSE_KEY_PATTERN), contentstore_views.course_info_handler,
+-        name='course_info_handler'),
+-    url(r'^course_info_update/{}/(?P<provided_id>\d+)?$'.format(settings.COURSE_KEY_PATTERN),
+-        contentstore_views.course_info_update_handler, name='course_info_update_handler'
++    url(r"^$", contentstore_views.howitworks, name="homepage"),
++    url(r"^howitworks$", contentstore_views.howitworks, name="howitworks"),
++    url(
++        r"^signin_redirect_to_lms$",
++        contentstore_views.login_redirect_to_lms,
++        name="login_redirect_to_lms",
++    ),
++    url(
++        r"^request_course_creator$",
++        contentstore_views.request_course_creator,
++        name="request_course_creator",
++    ),
++    url(
++        r"^course_team/{}(?:/(?P<email>.+))?$".format(COURSELIKE_KEY_PATTERN),
++        contentstore_views.course_team_handler,
++        name="course_team_handler",
++    ),
++    url(
++        r"^course_info/{}$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.course_info_handler,
++        name="course_info_handler",
++    ),
++    url(
++        r"^course_info_update/{}/(?P<provided_id>\d+)?$".format(
++            settings.COURSE_KEY_PATTERN
+         ),
+-    url(r'^home/?$', contentstore_views.course_listing, name='home'),
+-    url(r'^course/{}/search_reindex?$'.format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.course_info_update_handler,
++        name="course_info_update_handler",
++    ),
++    url(r"^home/?$", contentstore_views.course_listing, name="home"),
++    url(
++        r"^course/{}/search_reindex?$".format(settings.COURSE_KEY_PATTERN),
+         contentstore_views.course_search_index_handler,
+-        name='course_search_index_handler'
+-        ),
+-    url(r'^course/{}?$'.format(settings.COURSE_KEY_PATTERN), contentstore_views.course_handler, name='course_handler'),
+-
+-    url(r'^checklists/{}?$'.format(settings.COURSE_KEY_PATTERN),
++        name="course_search_index_handler",
++    ),
++    url(
++        r"^course/{}?$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.course_handler,
++        name="course_handler",
++    ),
++    url(
++        r"^checklists/{}?$".format(settings.COURSE_KEY_PATTERN),
+         contentstore_views.checklists_handler,
+-        name='checklists_handler'),
+-
+-    url(r'^course_notifications/{}/(?P<action_state_id>\d+)?$'.format(settings.COURSE_KEY_PATTERN),
++        name="checklists_handler",
++    ),
++    url(
++        r"^course_notifications/{}/(?P<action_state_id>\d+)?$".format(
++            settings.COURSE_KEY_PATTERN
++        ),
+         contentstore_views.course_notifications_handler,
+-        name='course_notifications_handler'),
+-    url(r'^course_rerun/{}$'.format(settings.COURSE_KEY_PATTERN), contentstore_views.course_rerun_handler,
+-        name='course_rerun_handler'),
+-    url(r'^container/{}$'.format(settings.USAGE_KEY_PATTERN), contentstore_views.container_handler,
+-        name='container_handler'),
+-    url(r'^orphan/{}$'.format(settings.COURSE_KEY_PATTERN), contentstore_views.orphan_handler,
+-        name='orphan_handler'),
+-    url(r'^assets/{}/{}?$'.format(settings.COURSE_KEY_PATTERN, settings.ASSET_KEY_PATTERN),
++        name="course_notifications_handler",
++    ),
++    url(
++        r"^course_rerun/{}$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.course_rerun_handler,
++        name="course_rerun_handler",
++    ),
++    url(
++        r"^container/{}$".format(settings.USAGE_KEY_PATTERN),
++        contentstore_views.container_handler,
++        name="container_handler",
++    ),
++    url(
++        r"^orphan/{}$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.orphan_handler,
++        name="orphan_handler",
++    ),
++    url(
++        r"^assets/{}/{}?$".format(
++            settings.COURSE_KEY_PATTERN, settings.ASSET_KEY_PATTERN
++        ),
+         contentstore_views.assets_handler,
+-        name='assets_handler'),
+-    url(r'^import/{}$'.format(COURSELIKE_KEY_PATTERN), contentstore_views.import_handler,
+-        name='import_handler'),
+-    url(r'^import_status/{}/(?P<filename>.+)$'.format(COURSELIKE_KEY_PATTERN),
+-        contentstore_views.import_status_handler, name='import_status_handler'),
++        name="assets_handler",
++    ),
++    url(
++        r"^import/{}$".format(COURSELIKE_KEY_PATTERN),
++        contentstore_views.import_handler,
++        name="import_handler",
++    ),
++    url(
++        r"^import_status/{}/(?P<filename>.+)$".format(COURSELIKE_KEY_PATTERN),
++        contentstore_views.import_status_handler,
++        name="import_status_handler",
++    ),
+     # rest api for course import/export
+-    url(r'^api/courses/',
+-        include('cms.djangoapps.contentstore.api.urls', namespace='courses_api')
++    url(
++        r"^api/courses/",
++        include("cms.djangoapps.contentstore.api.urls", namespace="courses_api"),
++    ),
++    url(
++        r"^export/{}$".format(COURSELIKE_KEY_PATTERN),
++        contentstore_views.export_handler,
++        name="export_handler",
++    ),
++    url(
++        r"^export_output/{}$".format(COURSELIKE_KEY_PATTERN),
++        contentstore_views.export_output_handler,
++        name="export_output_handler",
++    ),
++    url(
++        r"^export_status/{}$".format(COURSELIKE_KEY_PATTERN),
++        contentstore_views.export_status_handler,
++        name="export_status_handler",
++    ),
++    url(
++        r"^xblock/outline/{}$".format(settings.USAGE_KEY_PATTERN),
++        contentstore_views.xblock_outline_handler,
++        name="xblock_outline_handler",
++    ),
++    url(
++        r"^xblock/container/{}$".format(settings.USAGE_KEY_PATTERN),
++        contentstore_views.xblock_container_handler,
++        name="xblock_container_handler",
++    ),
++    url(
++        r"^xblock/{}/(?P<view_name>[^/]+)$".format(settings.USAGE_KEY_PATTERN),
++        contentstore_views.xblock_view_handler,
++        name="xblock_view_handler",
++    ),
++    url(
++        r"^xblock/{}?$".format(settings.USAGE_KEY_PATTERN),
++        contentstore_views.xblock_handler,
++        name="xblock_handler",
++    ),
++    url(
++        r"^tabs/{}$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.tabs_handler,
++        name="tabs_handler",
++    ),
++    url(
++        r"^settings/details/{}$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.settings_handler,
++        name="settings_handler",
++    ),
++    url(
++        r"^settings/grading/{}(/)?(?P<grader_index>\d+)?$".format(
++            settings.COURSE_KEY_PATTERN
++        ),
++        contentstore_views.grading_handler,
++        name="grading_handler",
++    ),
++    url(
++        r"^settings/advanced/{}$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.advanced_settings_handler,
++        name="advanced_settings_handler",
++    ),
++    url(
++        r"^textbooks/{}$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.textbooks_list_handler,
++        name="textbooks_list_handler",
++    ),
++    url(
++        r"^textbooks/{}/(?P<textbook_id>\d[^/]*)$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.textbooks_detail_handler,
++        name="textbooks_detail_handler",
++    ),
++    url(
++        r"^videos/{}(?:/(?P<edx_video_id>[-\w]+))?$".format(
++            settings.COURSE_KEY_PATTERN
++        ),
++        contentstore_views.videos_handler,
++        name="videos_handler",
++    ),
++    url(
++        r"^generate_video_upload_link/{}".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.generate_video_upload_link_handler,
++        name="generate_video_upload_link",
++    ),
++    url(
++        r"^video_images/{}(?:/(?P<edx_video_id>[-\w]+))?$".format(
++            settings.COURSE_KEY_PATTERN
+         ),
+-    url(r'^export/{}$'.format(COURSELIKE_KEY_PATTERN), contentstore_views.export_handler,
+-        name='export_handler'),
+-    url(r'^export_output/{}$'.format(COURSELIKE_KEY_PATTERN), contentstore_views.export_output_handler,
+-        name='export_output_handler'),
+-    url(r'^export_status/{}$'.format(COURSELIKE_KEY_PATTERN), contentstore_views.export_status_handler,
+-        name='export_status_handler'),
+-    url(r'^xblock/outline/{}$'.format(settings.USAGE_KEY_PATTERN), contentstore_views.xblock_outline_handler,
+-        name='xblock_outline_handler'),
+-    url(r'^xblock/container/{}$'.format(settings.USAGE_KEY_PATTERN), contentstore_views.xblock_container_handler,
+-        name='xblock_container_handler'),
+-    url(r'^xblock/{}/(?P<view_name>[^/]+)$'.format(settings.USAGE_KEY_PATTERN), contentstore_views.xblock_view_handler,
+-        name='xblock_view_handler'),
+-    url(r'^xblock/{}?$'.format(settings.USAGE_KEY_PATTERN), contentstore_views.xblock_handler,
+-        name='xblock_handler'),
+-    url(r'^tabs/{}$'.format(settings.COURSE_KEY_PATTERN), contentstore_views.tabs_handler,
+-        name='tabs_handler'),
+-    url(r'^settings/details/{}$'.format(settings.COURSE_KEY_PATTERN), contentstore_views.settings_handler,
+-        name='settings_handler'),
+-    url(r'^settings/grading/{}(/)?(?P<grader_index>\d+)?$'.format(settings.COURSE_KEY_PATTERN),
+-        contentstore_views.grading_handler, name='grading_handler'),
+-    url(r'^settings/advanced/{}$'.format(settings.COURSE_KEY_PATTERN), contentstore_views.advanced_settings_handler,
+-        name='advanced_settings_handler'),
+-    url(r'^textbooks/{}$'.format(settings.COURSE_KEY_PATTERN), contentstore_views.textbooks_list_handler,
+-        name='textbooks_list_handler'),
+-    url(r'^textbooks/{}/(?P<textbook_id>\d[^/]*)$'.format(settings.COURSE_KEY_PATTERN),
+-        contentstore_views.textbooks_detail_handler, name='textbooks_detail_handler'),
+-    url(r'^videos/{}(?:/(?P<edx_video_id>[-\w]+))?$'.format(settings.COURSE_KEY_PATTERN),
+-        contentstore_views.videos_handler, name='videos_handler'),
+-    url(r'^generate_video_upload_link/{}'.format(settings.COURSE_KEY_PATTERN),
+-        contentstore_views.generate_video_upload_link_handler, name='generate_video_upload_link'),
+-    url(r'^video_images/{}(?:/(?P<edx_video_id>[-\w]+))?$'.format(settings.COURSE_KEY_PATTERN),
+-        contentstore_views.video_images_handler, name='video_images_handler'),
+-    url(r'^transcript_preferences/{}$'.format(settings.COURSE_KEY_PATTERN),
+-        contentstore_views.transcript_preferences_handler, name='transcript_preferences_handler'),
+-    url(r'^transcript_credentials/{}$'.format(settings.COURSE_KEY_PATTERN),
+-        contentstore_views.transcript_credentials_handler, name='transcript_credentials_handler'),
+-    url(r'^transcript_download/$', contentstore_views.transcript_download_handler, name='transcript_download_handler'),
+-    url(r'^transcript_upload/$', contentstore_views.transcript_upload_handler, name='transcript_upload_handler'),
+-    url(r'^transcript_delete/{}(?:/(?P<edx_video_id>[-\w]+))?(?:/(?P<language_code>[^/]*))?$'.format(
+-        settings.COURSE_KEY_PATTERN
+-    ), contentstore_views.transcript_delete_handler, name='transcript_delete_handler'),
+-    url(r'^video_encodings_download/{}$'.format(settings.COURSE_KEY_PATTERN),
+-        contentstore_views.video_encodings_download, name='video_encodings_download'),
+-    url(r'^group_configurations/{}$'.format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.video_images_handler,
++        name="video_images_handler",
++    ),
++    url(
++        r"^transcript_preferences/{}$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.transcript_preferences_handler,
++        name="transcript_preferences_handler",
++    ),
++    url(
++        r"^transcript_credentials/{}$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.transcript_credentials_handler,
++        name="transcript_credentials_handler",
++    ),
++    url(
++        r"^transcript_download/$",
++        contentstore_views.transcript_download_handler,
++        name="transcript_download_handler",
++    ),
++    url(
++        r"^transcript_upload/$",
++        contentstore_views.transcript_upload_handler,
++        name="transcript_upload_handler",
++    ),
++    url(
++        r"^transcript_delete/{}(?:/(?P<edx_video_id>[-\w]+))?(?:/(?P<language_code>[^/]*))?$".format(
++            settings.COURSE_KEY_PATTERN
++        ),
++        contentstore_views.transcript_delete_handler,
++        name="transcript_delete_handler",
++    ),
++    url(
++        r"^video_encodings_download/{}$".format(settings.COURSE_KEY_PATTERN),
++        contentstore_views.video_encodings_download,
++        name="video_encodings_download",
++    ),
++    url(
++        r"^group_configurations/{}$".format(settings.COURSE_KEY_PATTERN),
+         contentstore_views.group_configurations_list_handler,
+-        name='group_configurations_list_handler'),
+-    url(r'^group_configurations/{}/(?P<group_configuration_id>\d+)(/)?(?P<group_id>\d+)?$'.format(
+-        settings.COURSE_KEY_PATTERN), contentstore_views.group_configurations_detail_handler,
+-        name='group_configurations_detail_handler'),
+-    url(r'^api/val/v0/', include('edxval.urls')),
+-    url(r'^api/tasks/v0/', include('user_tasks.urls')),
+-    url(r'^accessibility$', contentstore_views.accessibility, name='accessibility'),
++        name="group_configurations_list_handler",
++    ),
++    url(
++        r"^group_configurations/{}/(?P<group_configuration_id>\d+)(/)?(?P<group_id>\d+)?$".format(
++            settings.COURSE_KEY_PATTERN
++        ),
++        contentstore_views.group_configurations_detail_handler,
++        name="group_configurations_detail_handler",
++    ),
++    url(r"^api/val/v0/", include("edxval.urls")),
++    url(r"^api/tasks/v0/", include("user_tasks.urls")),
++    url(r"^accessibility$", contentstore_views.accessibility, name="accessibility"),
+ ]
+ 
+ if not settings.DISABLE_DEPRECATED_SIGNIN_URL:
+     # TODO: Remove deprecated signin url when traffic proves it is no longer in use
+     urlpatterns += [
+-        url(r'^signin$', contentstore_views.login_redirect_to_lms),
++        url(r"^signin$", contentstore_views.login_redirect_to_lms),
+     ]
+ 
+ if not settings.DISABLE_DEPRECATED_SIGNUP_URL:
+     # TODO: Remove deprecated signup url when traffic proves it is no longer in use
+     urlpatterns += [
+-        url(r'^signup$', contentstore_views.register_redirect_to_lms, name='register_redirect_to_lms'),
++        url(
++            r"^signup$",
++            contentstore_views.register_redirect_to_lms,
++            name="register_redirect_to_lms",
++        ),
+     ]
+ 
+ JS_INFO_DICT = {
+-    'domain': 'djangojs',
++    "domain": "djangojs",
+     # We need to explicitly include external Django apps that are not in LOCALE_PATHS.
+-    'packages': ('openassessment',),
++    "packages": ("openassessment",),
+ }
+ 
+ urlpatterns += [
+-    url(r'^openassessment/fileupload/', include('openassessment.fileupload.urls')),
++    url(r"^openassessment/fileupload/", include("openassessment.fileupload.urls")),
+ ]
+ 
+-if settings.FEATURES.get('ENABLE_CONTENT_LIBRARIES'):
++if settings.FEATURES.get("ENABLE_CONTENT_LIBRARIES"):
+     urlpatterns += [
+-        url(r'^library/{}?$'.format(LIBRARY_KEY_PATTERN),
+-            contentstore_views.library_handler, name='library_handler'),
+-        url(r'^library/{}/team/$'.format(LIBRARY_KEY_PATTERN),
+-            contentstore_views.manage_library_users, name='manage_library_users'),
++        url(
++            r"^library/{}?$".format(LIBRARY_KEY_PATTERN),
++            contentstore_views.library_handler,
++            name="library_handler",
++        ),
++        url(
++            r"^library/{}/team/$".format(LIBRARY_KEY_PATTERN),
++            contentstore_views.manage_library_users,
++            name="manage_library_users",
++        ),
+     ]
+ 
+-if settings.FEATURES.get('ENABLE_EXPORT_GIT'):
++if settings.FEATURES.get("ENABLE_EXPORT_GIT"):
+     urlpatterns += [
+-        url(r'^export_git/{}$'.format(settings.COURSE_KEY_PATTERN),
++        url(
++            r"^export_git/{}$".format(settings.COURSE_KEY_PATTERN),
+             contentstore_views.export_git,
+-            name='export_git')
++            name="export_git",
++        )
+     ]
+ 
+-if settings.FEATURES.get('ENABLE_SERVICE_STATUS'):
+-    urlpatterns.append(url(r'^status/', include('openedx.core.djangoapps.service_status.urls')))
++if settings.FEATURES.get("ENABLE_SERVICE_STATUS"):
++    urlpatterns.append(
++        url(r"^status/", include("openedx.core.djangoapps.service_status.urls"))
++    )
+ 
+ # The password pages in the admin tool are disabled so that all password
+ # changes go through our user portal and follow complexity requirements.
+-if not settings.FEATURES.get('ENABLE_CHANGE_USER_PASSWORD_ADMIN'):
+-    urlpatterns.append(url(r'^admin/auth/user/\d+/password/$', handler404))
+-urlpatterns.append(url(r'^admin/password_change/$', handler404))
+-urlpatterns.append(url(r'^admin/', admin.site.urls))
++if not settings.FEATURES.get("ENABLE_CHANGE_USER_PASSWORD_ADMIN"):
++    urlpatterns.append(url(r"^admin/auth/user/\d+/password/$", handler404))
++urlpatterns.append(url(r"^admin/password_change/$", handler404))
++urlpatterns.append(url(r"^admin/", admin.site.urls))
+ 
+ # enable entrance exams
+ if core_toggles.ENTRANCE_EXAMS.is_enabled():
+-    urlpatterns.append(url(r'^course/{}/entrance_exam/?$'.format(settings.COURSE_KEY_PATTERN),
+-                       contentstore_views.entrance_exam))
++    urlpatterns.append(
++        url(
++            r"^course/{}/entrance_exam/?$".format(settings.COURSE_KEY_PATTERN),
++            contentstore_views.entrance_exam,
++        )
++    )
+ 
+ # Enable Web/HTML Certificates
+-if settings.FEATURES.get('CERTIFICATES_HTML_VIEW'):
++if settings.FEATURES.get("CERTIFICATES_HTML_VIEW"):
+     from cms.djangoapps.contentstore.views.certificates import (
+         certificate_activation_handler,
+         signatory_detail_handler,
+         certificates_detail_handler,
+-        certificates_list_handler
++        certificates_list_handler,
+     )
+ 
+     urlpatterns += [
+-        url(r'^certificates/activation/{}/'.format(settings.COURSE_KEY_PATTERN),
++        url(
++            r"^certificates/activation/{}/".format(settings.COURSE_KEY_PATTERN),
+             certificate_activation_handler,
+-            name='certificate_activation_handler'),
+-        url(r'^certificates/{}/(?P<certificate_id>\d+)/signatories/(?P<signatory_id>\d+)?$'.format(
+-            settings.COURSE_KEY_PATTERN), signatory_detail_handler, name='signatory_detail_handler'),
+-        url(r'^certificates/{}/(?P<certificate_id>\d+)?$'.format(settings.COURSE_KEY_PATTERN),
+-            certificates_detail_handler, name='certificates_detail_handler'),
+-        url(r'^certificates/{}$'.format(settings.COURSE_KEY_PATTERN),
+-            certificates_list_handler, name='certificates_list_handler')
++            name="certificate_activation_handler",
++        ),
++        url(
++            r"^certificates/{}/(?P<certificate_id>\d+)/signatories/(?P<signatory_id>\d+)?$".format(
++                settings.COURSE_KEY_PATTERN
++            ),
++            signatory_detail_handler,
++            name="signatory_detail_handler",
++        ),
++        url(
++            r"^certificates/{}/(?P<certificate_id>\d+)?$".format(
++                settings.COURSE_KEY_PATTERN
++            ),
++            certificates_detail_handler,
++            name="certificates_detail_handler",
++        ),
++        url(
++            r"^certificates/{}$".format(settings.COURSE_KEY_PATTERN),
++            certificates_list_handler,
++            name="certificates_list_handler",
++        ),
+     ]
+ 
+ # Maintenance Dashboard
+-urlpatterns.append(url(r'^maintenance/', include('cms.djangoapps.maintenance.urls', namespace='maintenance')))
++urlpatterns.append(
++    url(
++        r"^maintenance/",
++        include("cms.djangoapps.maintenance.urls", namespace="maintenance"),
++    )
++)
+ 
+ if settings.DEBUG:
+     try:
+         from .urls_dev import urlpatterns as dev_urlpatterns
++
+         urlpatterns += dev_urlpatterns
+     except ImportError:
+         pass
+ 
+     urlpatterns += static(
+-        settings.VIDEO_IMAGE_SETTINGS['STORAGE_KWARGS']['base_url'],
+-        document_root=settings.VIDEO_IMAGE_SETTINGS['STORAGE_KWARGS']['location']
++        settings.VIDEO_IMAGE_SETTINGS["STORAGE_KWARGS"]["base_url"],
++        document_root=settings.VIDEO_IMAGE_SETTINGS["STORAGE_KWARGS"]["location"],
+     )
+ 
+     urlpatterns += static(
+-        settings.VIDEO_TRANSCRIPTS_SETTINGS['STORAGE_KWARGS']['base_url'],
+-        document_root=settings.VIDEO_TRANSCRIPTS_SETTINGS['STORAGE_KWARGS']['location']
++        settings.VIDEO_TRANSCRIPTS_SETTINGS["STORAGE_KWARGS"]["base_url"],
++        document_root=settings.VIDEO_TRANSCRIPTS_SETTINGS["STORAGE_KWARGS"]["location"],
+     )
+ 
+-if 'debug_toolbar' in settings.INSTALLED_APPS:
++if "debug_toolbar" in settings.INSTALLED_APPS:
+     import debug_toolbar
+-    urlpatterns.append(url(r'^__debug__/', include(debug_toolbar.urls)))
++
++    urlpatterns.append(url(r"^__debug__/", include(debug_toolbar.urls)))
+ 
+ # UX reference templates
+-urlpatterns.append(url(r'^template/(?P<template>.+)$', openedx.core.djangoapps.debug.views.show_reference_template,
+-                       name='openedx.core.djangoapps.debug.views.show_reference_template'))
++urlpatterns.append(
++    url(
++        r"^template/(?P<template>.+)$",
++        openedx.core.djangoapps.debug.views.show_reference_template,
++        name="openedx.core.djangoapps.debug.views.show_reference_template",
++    )
++)
+ 
+ urlpatterns.append(
+     url(
+-        r'^api/learning_sequences/',
++        r"^api/learning_sequences/",
+         include(
+-            ('openedx.core.djangoapps.content.learning_sequences.urls', 'learning_sequences'),
+-            namespace='learning_sequences'
++            (
++                "openedx.core.djangoapps.content.learning_sequences.urls",
++                "learning_sequences",
++            ),
++            namespace="learning_sequences",
+         ),
+     ),
+ )
+ 
+ # display error page templates, for testing purposes
+ urlpatterns += [
+-    url(r'^404$', handler404),
+-    url(r'^500$', handler500),
++    url(r"^404$", handler404),
++    url(r"^500$", handler500),
+ ]
+ 
+ # API docs.
+@@ -302,21 +516,36 @@ urlpatterns += make_docs_urls(api_info)
+ 
+ # edx-drf-extensions csrf app
+ urlpatterns += [
+-    url(r'', include('csrf.urls')),
++    url(r"", include("csrf.urls")),
+ ]
+ 
+-if 'openedx.testing.coverage_context_listener' in settings.INSTALLED_APPS:
++if "openedx.testing.coverage_context_listener" in settings.INSTALLED_APPS:
+     urlpatterns += [
+-        url(r'coverage_context', include('openedx.testing.coverage_context_listener.urls'))
++        url(
++            r"coverage_context",
++            include("openedx.testing.coverage_context_listener.urls"),
++        )
+     ]
+ 
+ # pylint: disable=wrong-import-position, wrong-import-order
+ from edx_django_utils.plugins import get_plugin_url_patterns  # isort:skip
++
+ # pylint: disable=wrong-import-position
+ from openedx.core.djangoapps.plugins.constants import ProjectType  # isort:skip
++
+ urlpatterns.extend(get_plugin_url_patterns(ProjectType.CMS))
+ 
+ # Contentstore
+ urlpatterns += [
+-    url(r'^api/contentstore/', include('cms.djangoapps.contentstore.rest_api.urls'))
++    url(r"^api/contentstore/", include("cms.djangoapps.contentstore.rest_api.urls"))
++]
++
++urlpatterns += [
++    url(
++        r"^api/jupyter/",
++        include(
++            "jupyter_notebook_xblock.rest.urls",
++            namespace="jupyter_notebook_xblock",
++        ),
++    ),
+ ]
+diff --git i/lms/urls.py w/lms/urls.py
+index 085e604ad7..16984e37af 100644
+--- i/lms/urls.py
++++ w/lms/urls.py
+@@ -21,15 +21,23 @@ from lms.djangoapps.courseware.module_render import (
+     handle_xblock_callback,
+     handle_xblock_callback_noauth,
+     xblock_view,
+-    xqueue_callback
++    xqueue_callback,
+ )
+ from lms.djangoapps.courseware.views import views as courseware_views
+ from lms.djangoapps.courseware.views.index import CoursewareIndex
+-from lms.djangoapps.courseware.views.views import CourseTabView, EnrollStaffView, StaticCourseTabView
++from lms.djangoapps.courseware.views.views import (
++    CourseTabView,
++    EnrollStaffView,
++    StaticCourseTabView,
++)
+ from lms.djangoapps.discussion import views as discussion_views
+ from lms.djangoapps.discussion.config.settings import is_forum_daily_digest_enabled
+-from lms.djangoapps.discussion.notification_prefs import views as notification_prefs_views
+-from lms.djangoapps.instructor.views import instructor_dashboard as instructor_dashboard_views
++from lms.djangoapps.discussion.notification_prefs import (
++    views as notification_prefs_views,
++)
++from lms.djangoapps.instructor.views import (
++    instructor_dashboard as instructor_dashboard_views,
++)
+ from lms.djangoapps.instructor_task import views as instructor_task_views
+ from lms.djangoapps.staticbook import views as staticbook_views
+ from lms.djangoapps.static_template_view import views as static_template_view_views
+@@ -42,25 +50,31 @@ from openedx.core.djangoapps.course_groups import views as course_groups_views
+ from openedx.core.djangoapps.debug import views as openedx_debug_views
+ from openedx.core.djangoapps.django_comment_common.models import ForumsConfig
+ from openedx.core.djangoapps.lang_pref import views as lang_pref_views
+-from openedx.core.djangoapps.password_policy import compliance as password_policy_compliance
+-from openedx.core.djangoapps.password_policy.forms import PasswordPolicyAwareAdminAuthForm
++from openedx.core.djangoapps.password_policy import (
++    compliance as password_policy_compliance,
++)
++from openedx.core.djangoapps.password_policy.forms import (
++    PasswordPolicyAwareAdminAuthForm,
++)
+ from openedx.core.djangoapps.plugins.constants import ProjectType
+ from openedx.core.djangoapps.programs.models import ProgramsApiConfig
+ from openedx.core.djangoapps.self_paced.models import SelfPacedConfiguration
+ from openedx.core.djangoapps.site_configuration import helpers as configuration_helpers
+ from openedx.core.djangoapps.user_authn.views.login import redirect_to_lms_login
+-from openedx.core.djangoapps.verified_track_content import views as verified_track_content_views
++from openedx.core.djangoapps.verified_track_content import (
++    views as verified_track_content_views,
++)
+ from openedx.features.enterprise_support.api import enterprise_enabled
+ from common.djangoapps.student import views as student_views
+ from common.djangoapps.util import views as util_views
+ 
+-RESET_COURSE_DEADLINES_NAME = 'reset_course_deadlines'
+-RENDER_XBLOCK_NAME = 'render_xblock'
+-COURSE_DATES_NAME = 'dates'
++RESET_COURSE_DEADLINES_NAME = "reset_course_deadlines"
++RENDER_XBLOCK_NAME = "render_xblock"
++COURSE_DATES_NAME = "dates"
+ 
+-if settings.DEBUG or settings.FEATURES.get('ENABLE_DJANGO_ADMIN_SITE'):
++if settings.DEBUG or settings.FEATURES.get("ENABLE_DJANGO_ADMIN_SITE"):
+     django_autodiscover()
+-    admin.site.site_header = _('LMS Administration')
++    admin.site.site_header = _("LMS Administration")
+     admin.site.site_title = admin.site.site_header
+ 
+     if password_policy_compliance.should_enforce_compliance_on_login():
+@@ -73,161 +87,200 @@ handler404 = static_template_view_views.render_404
+ handler500 = static_template_view_views.render_500
+ 
+ notification_prefs_urls = [
+-    url(r'^notification_prefs/enable/', notification_prefs_views.ajax_enable),
+-    url(r'^notification_prefs/disable/', notification_prefs_views.ajax_disable),
+-    url(r'^notification_prefs/status/', notification_prefs_views.ajax_status),
+-
++    url(r"^notification_prefs/enable/", notification_prefs_views.ajax_enable),
++    url(r"^notification_prefs/disable/", notification_prefs_views.ajax_disable),
++    url(r"^notification_prefs/status/", notification_prefs_views.ajax_status),
+     url(
+-        r'^notification_prefs/unsubscribe/(?P<token>[a-zA-Z0-9-_=]+)/',
++        r"^notification_prefs/unsubscribe/(?P<token>[a-zA-Z0-9-_=]+)/",
+         notification_prefs_views.set_subscription,
+-        {'subscribe': False},
+-        name='unsubscribe_forum_update',
++        {"subscribe": False},
++        name="unsubscribe_forum_update",
+     ),
+     url(
+-        r'^notification_prefs/resubscribe/(?P<token>[a-zA-Z0-9-_=]+)/',
++        r"^notification_prefs/resubscribe/(?P<token>[a-zA-Z0-9-_=]+)/",
+         notification_prefs_views.set_subscription,
+-        {'subscribe': True},
+-        name='resubscribe_forum_update',
++        {"subscribe": True},
++        name="resubscribe_forum_update",
+     ),
+ ]
+ 
+ 
+ urlpatterns = [
+-    url(r'^$', branding_views.index, name='root'),  # Main marketing page, or redirect to courseware
+-
+-    url(r'', include('common.djangoapps.student.urls')),
++    url(
++        r"^$", branding_views.index, name="root"
++    ),  # Main marketing page, or redirect to courseware
++    url(r"", include("common.djangoapps.student.urls")),
+     # TODO: Move lms specific student views out of common code
+-    url(r'^dashboard/?$', student_views.student_dashboard, name='dashboard'),
+-    url(r'^change_enrollment$', student_views.change_enrollment, name='change_enrollment'),
+-
++    url(r"^dashboard/?$", student_views.student_dashboard, name="dashboard"),
++    url(
++        r"^change_enrollment$",
++        student_views.change_enrollment,
++        name="change_enrollment",
++    ),
+     # Event tracking endpoints
+-    url(r'', include('common.djangoapps.track.urls')),
+-
++    url(r"", include("common.djangoapps.track.urls")),
+     # Static template view endpoints like blog, faq, etc.
+-    url(r'', include('lms.djangoapps.static_template_view.urls')),
+-
+-    url(r'^heartbeat', include('openedx.core.djangoapps.heartbeat.urls')),
+-
+-    url(r'^i18n/', include('django.conf.urls.i18n')),
+-
++    url(r"", include("lms.djangoapps.static_template_view.urls")),
++    url(r"^heartbeat", include("openedx.core.djangoapps.heartbeat.urls")),
++    url(r"^i18n/", include("django.conf.urls.i18n")),
+     # Enrollment API RESTful endpoints
+-    url(r'^api/enrollment/v1/', include('openedx.core.djangoapps.enrollments.urls')),
+-
++    url(r"^api/enrollment/v1/", include("openedx.core.djangoapps.enrollments.urls")),
+     # Entitlement API RESTful endpoints
+     url(
+-        r'^api/entitlements/',
++        r"^api/entitlements/",
+         include(
+-            ('common.djangoapps.entitlements.rest_api.urls', 'common.djangoapps.entitlements'),
+-            namespace='entitlements_api',
++            (
++                "common.djangoapps.entitlements.rest_api.urls",
++                "common.djangoapps.entitlements",
++            ),
++            namespace="entitlements_api",
+         ),
+     ),
+-
+     # Demographics API RESTful endpoints
+-    url(r'^api/demographics/', include('openedx.core.djangoapps.demographics.rest_api.urls')),
+-
++    url(
++        r"^api/demographics/",
++        include("openedx.core.djangoapps.demographics.rest_api.urls"),
++    ),
+     # Courseware search endpoints
+-    url(r'^search/', include('search.urls')),
+-
++    url(r"^search/", include("search.urls")),
+     # Course API
+-    url(r'^api/courses/', include('lms.djangoapps.course_api.urls')),
+-
++    url(r"^api/courses/", include("lms.djangoapps.course_api.urls")),
+     # User API endpoints
+-    url(r'^api/user/', include('openedx.core.djangoapps.user_api.urls')),
++    url(r"^api/user/", include("openedx.core.djangoapps.user_api.urls")),
+     # Note: these are older versions of the User API that will eventually be
+     # subsumed by api/user listed above.
+-    url(r'', include('openedx.core.djangoapps.user_api.legacy_urls')),
+-
++    url(r"", include("openedx.core.djangoapps.user_api.legacy_urls")),
+     # Profile Images API endpoints
+-    url(r'^api/profile_images/', include('openedx.core.djangoapps.profile_images.urls')),
+-
++    url(
++        r"^api/profile_images/", include("openedx.core.djangoapps.profile_images.urls")
++    ),
+     # Video Abstraction Layer used to allow video teams to manage video assets
+     # independently of courseware. https://github.com/edx/edx-val
+-    url(r'^api/val/v0/', include('edxval.urls')),
+-
++    url(r"^api/val/v0/", include("edxval.urls")),
+     url(
+-        r'^api/commerce/',
++        r"^api/commerce/",
+         include(
+-            ('lms.djangoapps.commerce.api.urls', 'lms.djangoapps.commerce'),
+-            namespace='commerce_api',
++            ("lms.djangoapps.commerce.api.urls", "lms.djangoapps.commerce"),
++            namespace="commerce_api",
++        ),
++    ),
++    url(r"^api/credit/", include("openedx.core.djangoapps.credit.urls")),
++    url(r"^api/toggles/", include("openedx.core.djangoapps.waffle_utils.urls")),
++    url(r"^rss_proxy/", include("lms.djangoapps.rss_proxy.urls")),
++    url(
++        r"^api/organizations/", include("organizations.urls", namespace="organizations")
++    ),
++    url(
++        r"^catalog/",
++        include(
++            ("openedx.core.djangoapps.catalog.urls", "openedx.core.djangoapps.catalog"),
++            namespace="catalog",
+         ),
+     ),
+-    url(r'^api/credit/', include('openedx.core.djangoapps.credit.urls')),
+-    url(r'^api/toggles/', include('openedx.core.djangoapps.waffle_utils.urls')),
+-    url(r'^rss_proxy/', include('lms.djangoapps.rss_proxy.urls')),
+-    url(r'^api/organizations/', include('organizations.urls', namespace='organizations')),
+-
+-    url(r'^catalog/', include(('openedx.core.djangoapps.catalog.urls', 'openedx.core.djangoapps.catalog'),
+-                              namespace='catalog')),
+-
+     # Update session view
+-    url(r'^lang_pref/session_language', lang_pref_views.update_session_language, name='session_language'),
+-
++    url(
++        r"^lang_pref/session_language",
++        lang_pref_views.update_session_language,
++        name="session_language",
++    ),
+     # Multiple course modes and identity verification
+     url(
+-        r'^course_modes/',
+-        include('common.djangoapps.course_modes.urls'),
++        r"^course_modes/",
++        include("common.djangoapps.course_modes.urls"),
+     ),
+     url(
+-        r'^api/course_modes/',
++        r"^api/course_modes/",
+         include(
+-            ('common.djangoapps.course_modes.rest_api.urls', 'common.djangoapps.course_mods'),
+-            namespace='course_modes_api',
+-        )
++            (
++                "common.djangoapps.course_modes.rest_api.urls",
++                "common.djangoapps.course_mods",
++            ),
++            namespace="course_modes_api",
++        ),
+     ),
+-
+-    url(r'^verify_student/', include('lms.djangoapps.verify_student.urls')),
+-
++    url(r"^verify_student/", include("lms.djangoapps.verify_student.urls")),
+     # URLs for managing dark launches of languages
+-    url(r'^update_lang/', include(('openedx.core.djangoapps.dark_lang.urls', 'openedx.core.djangoapps.dark_lang'),
+-                                  namespace='dark_lang')),
+-
++    url(
++        r"^update_lang/",
++        include(
++            (
++                "openedx.core.djangoapps.dark_lang.urls",
++                "openedx.core.djangoapps.dark_lang",
++            ),
++            namespace="dark_lang",
++        ),
++    ),
+     # For redirecting to help pages.
+-    url(r'^help_token/', include('help_tokens.urls')),
+-
++    url(r"^help_token/", include("help_tokens.urls")),
+     # URLs for API access management
+-    url(r'^api-admin/', include(('openedx.core.djangoapps.api_admin.urls', 'openedx.core.djangoapps.api_admin'),
+-                                namespace='api_admin')),
+-
+-    url(r'^dashboard/', include('lms.djangoapps.learner_dashboard.urls')),
+     url(
+-        r'^api/experiments/',
++        r"^api-admin/",
++        include(
++            (
++                "openedx.core.djangoapps.api_admin.urls",
++                "openedx.core.djangoapps.api_admin",
++            ),
++            namespace="api_admin",
++        ),
++    ),
++    url(r"^dashboard/", include("lms.djangoapps.learner_dashboard.urls")),
++    url(
++        r"^api/experiments/",
+         include(
+-            ('lms.djangoapps.experiments.urls', 'lms.djangoapps.experiments'),
+-            namespace='api_experiments',
++            ("lms.djangoapps.experiments.urls", "lms.djangoapps.experiments"),
++            namespace="api_experiments",
++        ),
++    ),
++    url(
++        r"^api/discounts/",
++        include(
++            ("openedx.features.discounts.urls", "openedx.features.discounts"),
++            namespace="api_discounts",
+         ),
+     ),
+-    url(r'^api/discounts/', include(('openedx.features.discounts.urls', 'openedx.features.discounts'),
+-                                    namespace='api_discounts')),
+ ]
+ 
+-if settings.FEATURES.get('ENABLE_MOBILE_REST_API'):
++if settings.FEATURES.get("ENABLE_MOBILE_REST_API"):
+     urlpatterns += [
+-        url(r'^api/mobile/(?P<api_version>v(1|0.5))/', include('lms.djangoapps.mobile_api.urls')),
++        url(
++            r"^api/mobile/(?P<api_version>v(1|0.5))/",
++            include("lms.djangoapps.mobile_api.urls"),
++        ),
+     ]
+ 
+-if settings.FEATURES.get('ENABLE_OPENBADGES'):
++if settings.FEATURES.get("ENABLE_OPENBADGES"):
+     urlpatterns += [
+-        url(r'^api/badges/v1/', include(('lms.djangoapps.badges.api.urls', 'badges'), namespace='badges_api')),
++        url(
++            r"^api/badges/v1/",
++            include(
++                ("lms.djangoapps.badges.api.urls", "badges"), namespace="badges_api"
++            ),
++        ),
+     ]
+ 
+ urlpatterns += [
+-    url(r'^openassessment/fileupload/', include('openassessment.fileupload.urls')),
++    url(r"^openassessment/fileupload/", include("openassessment.fileupload.urls")),
+ ]
+ 
+ # sysadmin dashboard, to see what courses are loaded, to delete & load courses
+-if settings.FEATURES.get('ENABLE_SYSADMIN_DASHBOARD'):
++if settings.FEATURES.get("ENABLE_SYSADMIN_DASHBOARD"):
+     urlpatterns += [
+-        url(r'^sysadmin/', include('lms.djangoapps.dashboard.sysadmin_urls')),
++        url(r"^sysadmin/", include("lms.djangoapps.dashboard.sysadmin_urls")),
+     ]
+ 
+ urlpatterns += [
+-    url(r'^support/', include('lms.djangoapps.support.urls')),
++    url(r"^support/", include("lms.djangoapps.support.urls")),
+ ]
+ 
+ # Favicon
+-favicon_path = configuration_helpers.get_value('favicon_path', settings.FAVICON_PATH)  # pylint: disable=invalid-name
++favicon_path = configuration_helpers.get_value(
++    "favicon_path", settings.FAVICON_PATH
++)  # pylint: disable=invalid-name
+ urlpatterns += [
+-    url(r'^favicon\.ico$', RedirectView.as_view(url=settings.STATIC_URL + favicon_path, permanent=True)),
++    url(
++        r"^favicon\.ico$",
++        RedirectView.as_view(url=settings.STATIC_URL + favicon_path, permanent=True),
++    ),
+ ]
+ 
+ # Multicourse wiki (Note: wiki urls must be above the courseware ones because of
+@@ -243,489 +296,474 @@ if settings.WIKI_ENABLED:
+     urlpatterns += [
+         # First we include views from course_wiki that we use to override the default views.
+         # They come first in the urlpatterns so they get resolved first
+-        url('^wiki/create-root/$', course_wiki_views.root_create, name='root_create'),
+-        url(r'^wiki/', include((wiki_url_patterns, wiki_app_name), namespace='wiki')),
+-        url(r'^notify/', include((notify_url_patterns, notify_app_name), namespace='notify')),
+-
++        url("^wiki/create-root/$", course_wiki_views.root_create, name="root_create"),
++        url(r"^wiki/", include((wiki_url_patterns, wiki_app_name), namespace="wiki")),
++        url(
++            r"^notify/",
++            include((notify_url_patterns, notify_app_name), namespace="notify"),
++        ),
+         # These urls are for viewing the wiki in the context of a course. They should
+         # never be returned by a reverse() so they come after the other url patterns
+-        url(r'^courses/{}/course_wiki/?$'.format(settings.COURSE_ID_PATTERN),
+-            course_wiki_views.course_wiki_redirect, name='course_wiki'),
+-        url(r'^courses/{}/wiki/'.format(settings.COURSE_KEY_REGEX),
+-            include((wiki_url_patterns, 'course_wiki_do_not_reverse'), namespace='course_wiki_do_not_reverse')),
++        url(
++            r"^courses/{}/course_wiki/?$".format(settings.COURSE_ID_PATTERN),
++            course_wiki_views.course_wiki_redirect,
++            name="course_wiki",
++        ),
++        url(
++            r"^courses/{}/wiki/".format(settings.COURSE_KEY_REGEX),
++            include(
++                (wiki_url_patterns, "course_wiki_do_not_reverse"),
++                namespace="course_wiki_do_not_reverse",
++            ),
++        ),
+     ]
+ 
+ urlpatterns += [
+     # jump_to URLs for direct access to a location in the course
+     url(
+-        r'^courses/{}/jump_to/(?P<location>.*)$'.format(
++        r"^courses/{}/jump_to/(?P<location>.*)$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.jump_to,
+-        name='jump_to',
++        name="jump_to",
+     ),
+     url(
+-        r'^courses/{}/jump_to_id/(?P<module_id>.*)$'.format(
++        r"^courses/{}/jump_to_id/(?P<module_id>.*)$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.jump_to_id,
+-        name='jump_to_id',
++        name="jump_to_id",
+     ),
+-
+     # xblock Handler APIs
+     url(
+-        r'^courses/{course_key}/xblock/{usage_key}/handler/(?P<handler>[^/]*)(?:/(?P<suffix>.*))?$'.format(
++        r"^courses/{course_key}/xblock/{usage_key}/handler/(?P<handler>[^/]*)(?:/(?P<suffix>.*))?$".format(
+             course_key=settings.COURSE_ID_PATTERN,
+             usage_key=settings.USAGE_ID_PATTERN,
+         ),
+         handle_xblock_callback,
+-        name='xblock_handler',
++        name="xblock_handler",
+     ),
+     url(
+-        r'^courses/{course_key}/xblock/{usage_key}/handler_noauth/(?P<handler>[^/]*)(?:/(?P<suffix>.*))?$'.format(
++        r"^courses/{course_key}/xblock/{usage_key}/handler_noauth/(?P<handler>[^/]*)(?:/(?P<suffix>.*))?$".format(
+             course_key=settings.COURSE_ID_PATTERN,
+             usage_key=settings.USAGE_ID_PATTERN,
+         ),
+         handle_xblock_callback_noauth,
+-        name='xblock_handler_noauth',
++        name="xblock_handler_noauth",
+     ),
+-
+     # xblock View API
+     # (unpublished) API that returns JSON with the HTML fragment and related resources
+     # for the xBlock's requested view.
+     url(
+-        r'^courses/{course_key}/xblock/{usage_key}/view/(?P<view_name>[^/]*)$'.format(
++        r"^courses/{course_key}/xblock/{usage_key}/view/(?P<view_name>[^/]*)$".format(
+             course_key=settings.COURSE_ID_PATTERN,
+             usage_key=settings.USAGE_ID_PATTERN,
+         ),
+         xblock_view,
+-        name='xblock_view',
++        name="xblock_view",
+     ),
+-
+     # xblock Rendering View URL
+     # URL to provide an HTML view of an xBlock. The view type (e.g., student_view) is
+     # passed as a 'view' parameter to the URL.
+     # Note: This is not an API. Compare this with the xblock_view API above.
+     url(
+-        r'^xblock/{usage_key_string}$'.format(usage_key_string=settings.USAGE_KEY_PATTERN),
++        r"^xblock/{usage_key_string}$".format(
++            usage_key_string=settings.USAGE_KEY_PATTERN
++        ),
+         courseware_views.render_xblock,
+         name=RENDER_XBLOCK_NAME,
+     ),
+-
+     # xblock Resource URL
+     url(
+-        r'xblock/resource/(?P<block_type>[^/]+)/(?P<uri>.*)$',
++        r"xblock/resource/(?P<block_type>[^/]+)/(?P<uri>.*)$",
+         xblock_resource,
+-        name='xblock_resource_url',
++        name="xblock_resource_url",
+     ),
+-
+     # New (Blockstore-based) XBlock REST API
+-    url(r'', include(('openedx.core.djangoapps.xblock.rest_api.urls', 'openedx.core.djangoapps.xblock'),
+-                     namespace='xblock_api')),
+-
+     url(
+-        r'^courses/{}/xqueue/(?P<userid>[^/]*)/(?P<mod_id>.*?)/(?P<dispatch>[^/]*)$'.format(
++        r"",
++        include(
++            (
++                "openedx.core.djangoapps.xblock.rest_api.urls",
++                "openedx.core.djangoapps.xblock",
++            ),
++            namespace="xblock_api",
++        ),
++    ),
++    url(
++        r"^courses/{}/xqueue/(?P<userid>[^/]*)/(?P<mod_id>.*?)/(?P<dispatch>[^/]*)$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         xqueue_callback,
+-        name='xqueue_callback',
++        name="xqueue_callback",
+     ),
+-
+     # TODO: These views need to be updated before they work
+-    url(r'^calculate$', util_views.calculate),
+-
++    url(r"^calculate$", util_views.calculate),
+     url(
+-        r'^reset_deadlines$',
++        r"^reset_deadlines$",
+         util_views.reset_course_deadlines,
+         name=RESET_COURSE_DEADLINES_NAME,
+     ),
+-
+-    url(r'^courses/?$', branding_views.courses, name='courses'),
+-
++    url(r"^courses/?$", branding_views.courses, name="courses"),
+     # About the course
+     url(
+-        r'^courses/{}/about$'.format(
++        r"^courses/{}/about$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.course_about,
+-        name='about_course',
++        name="about_course",
+     ),
+     url(
+-        r'^courses/yt_video_metadata$',
++        r"^courses/yt_video_metadata$",
+         courseware_views.yt_video_metadata,
+-        name='yt_video_metadata',
++        name="yt_video_metadata",
+     ),
+     url(
+-        r'^courses/{}/enroll_staff$'.format(
++        r"^courses/{}/enroll_staff$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         EnrollStaffView.as_view(),
+-        name='enroll_staff',
++        name="enroll_staff",
+     ),
+-
+     # Inside the course
+     url(
+-        r'^courses/{}/$'.format(
++        r"^courses/{}/$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.course_info,
+-        name='course_root',
++        name="course_root",
+     ),
+     url(
+-        r'^courses/{}/info$'.format(
++        r"^courses/{}/info$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.course_info,
+-        name='info',
++        name="info",
+     ),
+     # TODO arjun remove when custom tabs in place, see courseware/courses.py
+     url(
+-        r'^courses/{}/syllabus$'.format(
++        r"^courses/{}/syllabus$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.syllabus,
+-        name='syllabus',
++        name="syllabus",
+     ),
+-
+     # Survey associated with a course
+     url(
+-        r'^courses/{}/survey$'.format(
++        r"^courses/{}/survey$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.course_survey,
+-        name='course_survey',
++        name="course_survey",
+     ),
+-
+     url(
+-        r'^courses/{}/book/(?P<book_index>\d+)/$'.format(
++        r"^courses/{}/book/(?P<book_index>\d+)/$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         staticbook_views.index,
+-        name='book',
++        name="book",
+     ),
+     url(
+-        r'^courses/{}/book/(?P<book_index>\d+)/(?P<page>\d+)$'.format(
++        r"^courses/{}/book/(?P<book_index>\d+)/(?P<page>\d+)$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         staticbook_views.index,
+-        name='book',
++        name="book",
+     ),
+-
+     url(
+-        r'^courses/{}/pdfbook/(?P<book_index>\d+)/$'.format(
++        r"^courses/{}/pdfbook/(?P<book_index>\d+)/$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         staticbook_views.pdf_index,
+-        name='pdf_book',
++        name="pdf_book",
+     ),
+     url(
+-        r'^courses/{}/pdfbook/(?P<book_index>\d+)/(?P<page>\d+)$'.format(
++        r"^courses/{}/pdfbook/(?P<book_index>\d+)/(?P<page>\d+)$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         staticbook_views.pdf_index,
+-        name='pdf_book',
++        name="pdf_book",
+     ),
+-
+     url(
+-        r'^courses/{}/pdfbook/(?P<book_index>\d+)/chapter/(?P<chapter>\d+)/$'.format(
++        r"^courses/{}/pdfbook/(?P<book_index>\d+)/chapter/(?P<chapter>\d+)/$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         staticbook_views.pdf_index,
+-        name='pdf_book',
++        name="pdf_book",
+     ),
+     url(
+-        r'^courses/{}/pdfbook/(?P<book_index>\d+)/chapter/(?P<chapter>\d+)/(?P<page>\d+)$'.format(
++        r"^courses/{}/pdfbook/(?P<book_index>\d+)/chapter/(?P<chapter>\d+)/(?P<page>\d+)$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         staticbook_views.pdf_index,
+-        name='pdf_book',
++        name="pdf_book",
+     ),
+-
+     url(
+-        r'^courses/{}/htmlbook/(?P<book_index>\d+)/$'.format(
++        r"^courses/{}/htmlbook/(?P<book_index>\d+)/$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         staticbook_views.html_index,
+-        name='html_book',
++        name="html_book",
+     ),
+     url(
+-        r'^courses/{}/htmlbook/(?P<book_index>\d+)/chapter/(?P<chapter>\d+)/$'.format(
++        r"^courses/{}/htmlbook/(?P<book_index>\d+)/chapter/(?P<chapter>\d+)/$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         staticbook_views.html_index,
+-        name='html_book',
++        name="html_book",
+     ),
+-
+     url(
+-        r'^courses/{}/courseware/?$'.format(
++        r"^courses/{}/courseware/?$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         CoursewareIndex.as_view(),
+-        name='courseware',
++        name="courseware",
+     ),
+     url(
+-        r'^courses/{}/courseware/(?P<chapter>[^/]*)/$'.format(
++        r"^courses/{}/courseware/(?P<chapter>[^/]*)/$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         CoursewareIndex.as_view(),
+-        name='courseware_chapter',
++        name="courseware_chapter",
+     ),
+     url(
+-        r'^courses/{}/courseware/(?P<chapter>[^/]*)/(?P<section>[^/]*)/$'.format(
++        r"^courses/{}/courseware/(?P<chapter>[^/]*)/(?P<section>[^/]*)/$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         CoursewareIndex.as_view(),
+-        name='courseware_section',
++        name="courseware_section",
+     ),
+     url(
+-        r'^courses/{}/courseware/(?P<chapter>[^/]*)/(?P<section>[^/]*)/(?P<position>[^/]*)/?$'.format(
++        r"^courses/{}/courseware/(?P<chapter>[^/]*)/(?P<section>[^/]*)/(?P<position>[^/]*)/?$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         CoursewareIndex.as_view(),
+-        name='courseware_position',
++        name="courseware_position",
+     ),
+-
+     # progress page
+     url(
+-        r'^courses/{}/progress$'.format(
++        r"^courses/{}/progress$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.progress,
+-        name='progress',
++        name="progress",
+     ),
+-
+     # dates page
+     url(
+-        r'^courses/{}/dates'.format(
++        r"^courses/{}/dates".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.dates,
+         name=COURSE_DATES_NAME,
+     ),
+-
+     # Takes optional student_id for instructor use--shows profile as that student sees it.
+     url(
+-        r'^courses/{}/progress/(?P<student_id>[^/]*)/$'.format(
++        r"^courses/{}/progress/(?P<student_id>[^/]*)/$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.progress,
+-        name='student_progress',
++        name="student_progress",
+     ),
+-
+     url(
+-        r'^programs/{}/about'.format(
+-            r'(?P<program_uuid>[0-9a-f-]+)',
++        r"^programs/{}/about".format(
++            r"(?P<program_uuid>[0-9a-f-]+)",
+         ),
+         courseware_views.program_marketing,
+-        name='program_marketing_view',
++        name="program_marketing_view",
+     ),
+-
+     # For the instructor
+     url(
+-        r'^courses/{}/instructor$'.format(
++        r"^courses/{}/instructor$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         instructor_dashboard_views.instructor_dashboard_2,
+-        name='instructor_dashboard',
++        name="instructor_dashboard",
+     ),
+-
+     url(
+-        r'^courses/{}/set_course_mode_price$'.format(
++        r"^courses/{}/set_course_mode_price$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         instructor_dashboard_views.set_course_mode_price,
+-        name='set_course_mode_price',
++        name="set_course_mode_price",
+     ),
+-
+     # Discussions Management
+     url(
+-        r'^courses/{}/discussions/settings$'.format(
++        r"^courses/{}/discussions/settings$".format(
+             settings.COURSE_KEY_PATTERN,
+         ),
+         discussion_views.course_discussions_settings_handler,
+-        name='course_discussions_settings',
++        name="course_discussions_settings",
+     ),
+-
+     # Cohorts management API
+-    url(r'^api/cohorts/', include(
+-        ('openedx.core.djangoapps.course_groups.urls', 'openedx.core.djangoapps.course_groups'),
+-        namespace='api_cohorts')),
+-
++    url(
++        r"^api/cohorts/",
++        include(
++            (
++                "openedx.core.djangoapps.course_groups.urls",
++                "openedx.core.djangoapps.course_groups",
++            ),
++            namespace="api_cohorts",
++        ),
++    ),
+     # Cohorts management
+     url(
+-        r'^courses/{}/cohorts/settings$'.format(
++        r"^courses/{}/cohorts/settings$".format(
+             settings.COURSE_KEY_PATTERN,
+         ),
+         course_groups_views.course_cohort_settings_handler,
+-        name='course_cohort_settings',
++        name="course_cohort_settings",
+     ),
+     url(
+-        r'^courses/{}/cohorts/(?P<cohort_id>[0-9]+)?$'.format(
++        r"^courses/{}/cohorts/(?P<cohort_id>[0-9]+)?$".format(
+             settings.COURSE_KEY_PATTERN,
+         ),
+         course_groups_views.cohort_handler,
+-        name='cohorts',
++        name="cohorts",
+     ),
+     url(
+-        r'^courses/{}/cohorts/(?P<cohort_id>[0-9]+)$'.format(
++        r"^courses/{}/cohorts/(?P<cohort_id>[0-9]+)$".format(
+             settings.COURSE_KEY_PATTERN,
+         ),
+         course_groups_views.users_in_cohort,
+-        name='list_cohort',
++        name="list_cohort",
+     ),
+     url(
+-        r'^courses/{}/cohorts/(?P<cohort_id>[0-9]+)/add$'.format(
++        r"^courses/{}/cohorts/(?P<cohort_id>[0-9]+)/add$".format(
+             settings.COURSE_KEY_PATTERN,
+         ),
+         course_groups_views.add_users_to_cohort,
+-        name='add_to_cohort',
++        name="add_to_cohort",
+     ),
+     url(
+-        r'^courses/{}/cohorts/(?P<cohort_id>[0-9]+)/delete$'.format(
++        r"^courses/{}/cohorts/(?P<cohort_id>[0-9]+)/delete$".format(
+             settings.COURSE_KEY_PATTERN,
+         ),
+         course_groups_views.remove_user_from_cohort,
+-        name='remove_from_cohort',
++        name="remove_from_cohort",
+     ),
+     url(
+-        r'^courses/{}/cohorts/debug$'.format(
++        r"^courses/{}/cohorts/debug$".format(
+             settings.COURSE_KEY_PATTERN,
+         ),
+         course_groups_views.debug_cohort_mgmt,
+-        name='debug_cohort_mgmt',
++        name="debug_cohort_mgmt",
+     ),
+     url(
+-        r'^courses/{}/discussion/topics$'.format(
++        r"^courses/{}/discussion/topics$".format(
+             settings.COURSE_KEY_PATTERN,
+         ),
+         discussion_views.discussion_topics,
+-        name='discussion_topics',
++        name="discussion_topics",
+     ),
+     url(
+-        r'^courses/{}/verified_track_content/settings'.format(
++        r"^courses/{}/verified_track_content/settings".format(
+             settings.COURSE_KEY_PATTERN,
+         ),
+         verified_track_content_views.cohorting_settings,
+-        name='verified_track_cohorting',
++        name="verified_track_cohorting",
+     ),
+-
+     # LTI endpoints listing
+     url(
+-        r'^courses/{}/lti_rest_endpoints/'.format(
++        r"^courses/{}/lti_rest_endpoints/".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.get_course_lti_endpoints,
+-        name='lti_rest_endpoints',
++        name="lti_rest_endpoints",
+     ),
+-
+     # Student Notes
+     url(
+-        r'^courses/{}/edxnotes/'.format(
++        r"^courses/{}/edxnotes/".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+-        include('lms.djangoapps.edxnotes.urls'),
+-        name='edxnotes_endpoints',
++        include("lms.djangoapps.edxnotes.urls"),
++        name="edxnotes_endpoints",
+     ),
+-
+     # Student Notes API
+     url(
+-        r'^api/edxnotes/v1/',
+-        include('lms.djangoapps.edxnotes.api_urls'),
++        r"^api/edxnotes/v1/",
++        include("lms.djangoapps.edxnotes.api_urls"),
+     ),
+-
+     # Branding API
+-    url(
+-        r'^api/branding/v1/',
+-        include('lms.djangoapps.branding.api_urls')
+-    ),
+-
++    url(r"^api/branding/v1/", include("lms.djangoapps.branding.api_urls")),
+     # Course experience
+     url(
+-        r'^courses/{}/course/'.format(
++        r"^courses/{}/course/".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+-        include('openedx.features.course_experience.urls'),
++        include("openedx.features.course_experience.urls"),
+     ),
+-
+     # Course bookmarks UI in LMS
+     url(
+-        r'^courses/{}/bookmarks/'.format(
++        r"^courses/{}/bookmarks/".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+-        include('openedx.features.course_bookmarks.urls'),
++        include("openedx.features.course_bookmarks.urls"),
+     ),
+-
+     # Calendar Sync UI in LMS
+     url(
+-        r'^courses/{}/'.format(settings.COURSE_ID_PATTERN,),
+-        include('openedx.features.calendar_sync.urls'),
++        r"^courses/{}/".format(
++            settings.COURSE_ID_PATTERN,
++        ),
++        include("openedx.features.calendar_sync.urls"),
+     ),
+-
+     # Course search
+     url(
+-        r'^courses/{}/search/'.format(
++        r"^courses/{}/search/".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+-        include('openedx.features.course_search.urls'),
++        include("openedx.features.course_search.urls"),
+     ),
+-
+     # Learner profile
+     url(
+-        r'^u/',
+-        include('openedx.features.learner_profile.urls'),
++        r"^u/",
++        include("openedx.features.learner_profile.urls"),
+     ),
+ ]
+ 
+-if settings.FEATURES.get('ENABLE_TEAMS'):
++if settings.FEATURES.get("ENABLE_TEAMS"):
+     # Teams endpoints
+     urlpatterns += [
++        url(r"^api/team/", include("lms.djangoapps.teams.api_urls")),
+         url(
+-            r'^api/team/',
+-            include('lms.djangoapps.teams.api_urls')
+-        ),
+-        url(
+-            r'^courses/{}/teams/'.format(
++            r"^courses/{}/teams/".format(
+                 settings.COURSE_ID_PATTERN,
+             ),
+-            include('lms.djangoapps.teams.urls'),
+-            name='teams_endpoints',
++            include("lms.djangoapps.teams.urls"),
++            name="teams_endpoints",
+         ),
+     ]
+ 
+ # allow course staff to change to student view of courseware
+-if settings.FEATURES.get('ENABLE_MASQUERADE'):
++if settings.FEATURES.get("ENABLE_MASQUERADE"):
+     urlpatterns += [
+         url(
+-            r'^courses/{}/masquerade$'.format(
++            r"^courses/{}/masquerade$".format(
+                 settings.COURSE_KEY_PATTERN,
+             ),
+             MasqueradeView.as_view(),
+-            name='masquerade_update',
++            name="masquerade_update",
+         ),
+     ]
+ 
+ urlpatterns += [
+     url(
+-        r'^courses/{}/generate_user_cert'.format(
++        r"^courses/{}/generate_user_cert".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         courseware_views.generate_user_cert,
+-        name='generate_user_cert',
++        name="generate_user_cert",
+     ),
+ ]
+ 
+ # discussion forums live within courseware, so courseware must be enabled first
+-if settings.FEATURES.get('ENABLE_DISCUSSION_SERVICE'):
++if settings.FEATURES.get("ENABLE_DISCUSSION_SERVICE"):
+     urlpatterns += [
++        url(r"^api/discussion/", include("lms.djangoapps.discussion.rest_api.urls")),
+         url(
+-            r'^api/discussion/',
+-            include('lms.djangoapps.discussion.rest_api.urls')
+-        ),
+-        url(
+-            r'^courses/{}/discussion/'.format(
++            r"^courses/{}/discussion/".format(
+                 settings.COURSE_ID_PATTERN,
+             ),
+-            include('lms.djangoapps.discussion.django_comment_client.urls')
++            include("lms.djangoapps.discussion.django_comment_client.urls"),
+         ),
+     ]
+ 
+@@ -733,228 +771,285 @@ if is_forum_daily_digest_enabled():
+     urlpatterns += notification_prefs_urls
+ 
+ urlpatterns += [
+-    url(r'^bulk_email/', include('lms.djangoapps.bulk_email.urls')),
++    url(r"^bulk_email/", include("lms.djangoapps.bulk_email.urls")),
+ ]
+ 
+ urlpatterns += [
+     url(
+-        r'^courses/{}/tab/(?P<tab_type>[^/]+)/$'.format(
++        r"^courses/{}/tab/(?P<tab_type>[^/]+)/$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         CourseTabView.as_view(),
+-        name='course_tab_view',
++        name="course_tab_view",
+     ),
+ ]
+ 
+ urlpatterns += [
+     # This MUST be the last view in the courseware--it's a catch-all for custom tabs.
+     url(
+-        r'^courses/{}/(?P<tab_slug>[^/]+)/$'.format(
++        r"^courses/{}/(?P<tab_slug>[^/]+)/$".format(
+             settings.COURSE_ID_PATTERN,
+         ),
+         StaticCourseTabView.as_view(),
+-        name='static_tab',
++        name="static_tab",
+     ),
+ ]
+ 
+-if settings.FEATURES.get('ENABLE_STUDENT_HISTORY_VIEW'):
++if settings.FEATURES.get("ENABLE_STUDENT_HISTORY_VIEW"):
+     urlpatterns += [
+         url(
+-            r'^courses/{}/submission_history/(?P<student_username>[^/]*)/(?P<location>.*?)$'.format(
++            r"^courses/{}/submission_history/(?P<student_username>[^/]*)/(?P<location>.*?)$".format(
+                 settings.COURSE_ID_PATTERN
+             ),
+             courseware_views.submission_history,
+-            name='submission_history',
++            name="submission_history",
+         ),
+     ]
+ 
+-if settings.DEBUG or settings.FEATURES.get('ENABLE_DJANGO_ADMIN_SITE'):
++if settings.DEBUG or settings.FEATURES.get("ENABLE_DJANGO_ADMIN_SITE"):
+     # Jasmine and admin
+ 
+     # The password pages in the admin tool are disabled so that all password
+     # changes go through our user portal and follow complexity requirements.
+     # The form to change another user's password is conditionally enabled
+     # for backwards compatibility.
+-    if not settings.FEATURES.get('ENABLE_CHANGE_USER_PASSWORD_ADMIN'):
++    if not settings.FEATURES.get("ENABLE_CHANGE_USER_PASSWORD_ADMIN"):
+         urlpatterns += [
+-            url(r'^admin/auth/user/\d+/password/$', handler404),
++            url(r"^admin/auth/user/\d+/password/$", handler404),
+         ]
+     urlpatterns += [
+-        url(r'^admin/password_change/$', handler404),
++        url(r"^admin/password_change/$", handler404),
+         # We are enforcing users to login through third party auth in site's
+         # login page so we are disabling the admin panel's login page.
+-        url(r'^admin/login/$', redirect_to_lms_login),
+-        url(r'^admin/', admin.site.urls),
++        url(r"^admin/login/$", redirect_to_lms_login),
++        url(r"^admin/", admin.site.urls),
+     ]
+ 
+-if configuration_helpers.get_value('ENABLE_BULK_ENROLLMENT_VIEW', settings.FEATURES.get('ENABLE_BULK_ENROLLMENT_VIEW')):
++if configuration_helpers.get_value(
++    "ENABLE_BULK_ENROLLMENT_VIEW", settings.FEATURES.get("ENABLE_BULK_ENROLLMENT_VIEW")
++):
+     urlpatterns += [
+-        url(r'^api/bulk_enroll/v1/', include('lms.djangoapps.bulk_enroll.urls')),
++        url(r"^api/bulk_enroll/v1/", include("lms.djangoapps.bulk_enroll.urls")),
+     ]
+ 
+ # Course goals
+ urlpatterns += [
+-    url(r'^api/course_goals/', include(('lms.djangoapps.course_goals.urls', 'lms.djangoapps.course_goals'),
+-                                       namespace='course_goals_api')),
++    url(
++        r"^api/course_goals/",
++        include(
++            ("lms.djangoapps.course_goals.urls", "lms.djangoapps.course_goals"),
++            namespace="course_goals_api",
++        ),
++    ),
+ ]
+ 
+ # Embargo
+-if settings.FEATURES.get('EMBARGO'):
++if settings.FEATURES.get("EMBARGO"):
+     urlpatterns += [
+-        url(r'^embargo/', include(('openedx.core.djangoapps.embargo.urls', 'openedx.core.djangoapps.embargo'),
+-                                  namespace='embargo')),
+-        url(r'^api/embargo/', include(('openedx.core.djangoapps.embargo.urls', 'openedx.core.djangoapps.embargo'),
+-                                      namespace='api_embargo')),
++        url(
++            r"^embargo/",
++            include(
++                (
++                    "openedx.core.djangoapps.embargo.urls",
++                    "openedx.core.djangoapps.embargo",
++                ),
++                namespace="embargo",
++            ),
++        ),
++        url(
++            r"^api/embargo/",
++            include(
++                (
++                    "openedx.core.djangoapps.embargo.urls",
++                    "openedx.core.djangoapps.embargo",
++                ),
++                namespace="api_embargo",
++            ),
++        ),
+     ]
+ 
+ # Survey Djangoapp
+ urlpatterns += [
+-    url(r'^survey/', include('lms.djangoapps.survey.urls')),
++    url(r"^survey/", include("lms.djangoapps.survey.urls")),
+ ]
+ 
+-if settings.FEATURES.get('ENABLE_OAUTH2_PROVIDER'):
++if settings.FEATURES.get("ENABLE_OAUTH2_PROVIDER"):
+     urlpatterns += [
+         # These URLs dispatch to django-oauth-toolkit or django-oauth2-provider as appropriate.
+         # Developers should use these routes, to maintain compatibility for existing client code
+-        url(r'^oauth2/', include('openedx.core.djangoapps.oauth_dispatch.urls')),
++        url(r"^oauth2/", include("openedx.core.djangoapps.oauth_dispatch.urls")),
+         # The /_o/ prefix exists to provide a target for code in django-oauth-toolkit that
+         # uses reverse() with the 'oauth2_provider' namespace.  Developers should not access these
+         # views directly, but should rather use the wrapped views at /oauth2/
+-        url(r'^_o/', include('oauth2_provider.urls', namespace='oauth2_provider')),
++        url(r"^_o/", include("oauth2_provider.urls", namespace="oauth2_provider")),
+     ]
+ 
+-if settings.FEATURES.get('ENABLE_SERVICE_STATUS'):
++if settings.FEATURES.get("ENABLE_SERVICE_STATUS"):
+     urlpatterns += [
+-        url(r'^status/', include('openedx.core.djangoapps.service_status.urls')),
++        url(r"^status/", include("openedx.core.djangoapps.service_status.urls")),
+     ]
+ 
+-if settings.FEATURES.get('ENABLE_INSTRUCTOR_BACKGROUND_TASKS'):
++if settings.FEATURES.get("ENABLE_INSTRUCTOR_BACKGROUND_TASKS"):
+     urlpatterns += [
+         url(
+-            r'^instructor_task_status/$',
++            r"^instructor_task_status/$",
+             instructor_task_views.instructor_task_status,
+-            name='instructor_task_status'
++            name="instructor_task_status",
+         ),
+     ]
+ 
+-if settings.FEATURES.get('ENABLE_DEBUG_RUN_PYTHON'):
++if settings.FEATURES.get("ENABLE_DEBUG_RUN_PYTHON"):
+     urlpatterns += [
+-        url(r'^debug/run_python$', debug_views.run_python),
++        url(r"^debug/run_python$", debug_views.run_python),
+     ]
+ 
+ urlpatterns += [
+-    url(r'^debug/show_parameters$', debug_views.show_parameters),
++    url(r"^debug/show_parameters$", debug_views.show_parameters),
+ ]
+ 
+ # Third-party auth.
+-if settings.FEATURES.get('ENABLE_THIRD_PARTY_AUTH'):
++if settings.FEATURES.get("ENABLE_THIRD_PARTY_AUTH"):
+     urlpatterns += [
+-        url(r'', include('common.djangoapps.third_party_auth.urls')),
+-        url(r'^api/third_party_auth/', include('common.djangoapps.third_party_auth.api.urls')),
++        url(r"", include("common.djangoapps.third_party_auth.urls")),
++        url(
++            r"^api/third_party_auth/",
++            include("common.djangoapps.third_party_auth.api.urls"),
++        ),
+     ]
+ 
+ # Enterprise
+ if enterprise_enabled():
+     urlpatterns += [
+-        url(r'', include('enterprise.urls')),
++        url(r"", include("enterprise.urls")),
+     ]
+ 
+ # OAuth token exchange
+-if settings.FEATURES.get('ENABLE_OAUTH2_PROVIDER'):
++if settings.FEATURES.get("ENABLE_OAUTH2_PROVIDER"):
+     urlpatterns += [
+         url(
+-            r'^oauth2/login/$',
++            r"^oauth2/login/$",
+             LoginWithAccessTokenView.as_view(),
+-            name='login_with_access_token'
++            name="login_with_access_token",
+         ),
+     ]
+ 
+ # Certificates
+ urlpatterns += [
+-    url(r'^certificates/', include('lms.djangoapps.certificates.urls')),
+-
++    url(r"^certificates/", include("lms.djangoapps.certificates.urls")),
+     # Backwards compatibility with XQueue, which uses URLs that are not prefixed with /certificates/
+-    url(r'^update_certificate$', certificates_views.update_certificate, name='update_certificate'),
+-    url(r'^update_example_certificate$', certificates_views.update_example_certificate,
+-        name='update_example_certificate'),
+-    url(r'^request_certificate$', certificates_views.request_certificate,
+-        name='request_certificate'),
+-
++    url(
++        r"^update_certificate$",
++        certificates_views.update_certificate,
++        name="update_certificate",
++    ),
++    url(
++        r"^update_example_certificate$",
++        certificates_views.update_example_certificate,
++        name="update_example_certificate",
++    ),
++    url(
++        r"^request_certificate$",
++        certificates_views.request_certificate,
++        name="request_certificate",
++    ),
+     # REST APIs
+-    url(r'^api/certificates/',
+-        include(('lms.djangoapps.certificates.apis.urls', 'lms.djangoapps.certificates'),
+-                namespace='certificates_api')),
++    url(
++        r"^api/certificates/",
++        include(
++            ("lms.djangoapps.certificates.apis.urls", "lms.djangoapps.certificates"),
++            namespace="certificates_api",
++        ),
++    ),
+ ]
+ 
+ # XDomain proxy
+ urlpatterns += [
+-    url(r'^xdomain_proxy.html$', cors_csrf_views.xdomain_proxy, name='xdomain_proxy'),
++    url(r"^xdomain_proxy.html$", cors_csrf_views.xdomain_proxy, name="xdomain_proxy"),
+ ]
+ 
+ # Custom courses on edX (CCX) URLs
+-if settings.FEATURES.get('CUSTOM_COURSES_EDX'):
++if settings.FEATURES.get("CUSTOM_COURSES_EDX"):
+     urlpatterns += [
+-        url(r'^courses/{}/'.format(settings.COURSE_ID_PATTERN),
+-            include('lms.djangoapps.ccx.urls')),
+-        url(r'^api/ccx/', include(('lms.djangoapps.ccx.api.urls', 'lms.djangoapps.ccx'), namespace='ccx_api')),
++        url(
++            r"^courses/{}/".format(settings.COURSE_ID_PATTERN),
++            include("lms.djangoapps.ccx.urls"),
++        ),
++        url(
++            r"^api/ccx/",
++            include(
++                ("lms.djangoapps.ccx.api.urls", "lms.djangoapps.ccx"),
++                namespace="ccx_api",
++            ),
++        ),
+     ]
+ 
+ # Access to courseware as an LTI provider
+-if settings.FEATURES.get('ENABLE_LTI_PROVIDER'):
++if settings.FEATURES.get("ENABLE_LTI_PROVIDER"):
+     urlpatterns += [
+-        url(r'^lti_provider/', include('lms.djangoapps.lti_provider.urls')),
++        url(r"^lti_provider/", include("lms.djangoapps.lti_provider.urls")),
+     ]
+ 
+ urlpatterns += [
+-    url(r'^config/self_paced', ConfigurationModelCurrentAPIView.as_view(model=SelfPacedConfiguration)),
+-    url(r'^config/programs', ConfigurationModelCurrentAPIView.as_view(model=ProgramsApiConfig)),
+-    url(r'^config/catalog', ConfigurationModelCurrentAPIView.as_view(model=CatalogIntegration)),
+-    url(r'^config/forums', ConfigurationModelCurrentAPIView.as_view(model=ForumsConfig)),
++    url(
++        r"^config/self_paced",
++        ConfigurationModelCurrentAPIView.as_view(model=SelfPacedConfiguration),
++    ),
++    url(
++        r"^config/programs",
++        ConfigurationModelCurrentAPIView.as_view(model=ProgramsApiConfig),
++    ),
++    url(
++        r"^config/catalog",
++        ConfigurationModelCurrentAPIView.as_view(model=CatalogIntegration),
++    ),
++    url(
++        r"^config/forums", ConfigurationModelCurrentAPIView.as_view(model=ForumsConfig)
++    ),
+ ]
+ 
+ if settings.DEBUG:
+     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+     urlpatterns += static(
+-        settings.PROFILE_IMAGE_BACKEND['options']['base_url'],
+-        document_root=settings.PROFILE_IMAGE_BACKEND['options']['location']
++        settings.PROFILE_IMAGE_BACKEND["options"]["base_url"],
++        document_root=settings.PROFILE_IMAGE_BACKEND["options"]["location"],
+     )
+ 
+ # UX reference templates
+ urlpatterns += [
+-    url(r'^template/(?P<template>.+)$', openedx_debug_views.show_reference_template),
++    url(r"^template/(?P<template>.+)$", openedx_debug_views.show_reference_template),
+ ]
+ 
+-if 'debug_toolbar' in settings.INSTALLED_APPS:
++if "debug_toolbar" in settings.INSTALLED_APPS:
+     import debug_toolbar
+ 
+     urlpatterns += [
+-        url(r'^__debug__/', include(debug_toolbar.urls)),
++        url(r"^__debug__/", include(debug_toolbar.urls)),
+     ]
+ 
+-if settings.FEATURES.get('ENABLE_FINANCIAL_ASSISTANCE_FORM'):
++if settings.FEATURES.get("ENABLE_FINANCIAL_ASSISTANCE_FORM"):
+     urlpatterns += [
+         url(
+-            r'^financial-assistance/$',
++            r"^financial-assistance/$",
+             courseware_views.financial_assistance,
+-            name='financial_assistance'
++            name="financial_assistance",
+         ),
+         url(
+-            r'^financial-assistance/apply/$',
++            r"^financial-assistance/apply/$",
+             courseware_views.financial_assistance_form,
+-            name='financial_assistance_form'
++            name="financial_assistance_form",
+         ),
+         url(
+-            r'^financial-assistance/submit/$',
++            r"^financial-assistance/submit/$",
+             courseware_views.financial_assistance_request,
+-            name='submit_financial_assistance_request'
+-        )
++            name="submit_financial_assistance_request",
++        ),
+     ]
+ 
+ # Branch.io Text Me The App
+ if settings.BRANCH_IO_KEY:
+     urlpatterns += [
+-        url(r'^text-me-the-app', student_views.text_me_the_app, name='text_me_the_app'),
++        url(r"^text-me-the-app", student_views.text_me_the_app, name="text_me_the_app"),
+     ]
+ 
+ # API docs.
+@@ -962,20 +1057,26 @@ urlpatterns += make_docs_urls(api_info)
+ 
+ # edx-drf-extensions csrf app
+ urlpatterns += [
+-    url(r'', include('csrf.urls')),
++    url(r"", include("csrf.urls")),
+ ]
+ 
+-if 'openedx.testing.coverage_context_listener' in settings.INSTALLED_APPS:
++if "openedx.testing.coverage_context_listener" in settings.INSTALLED_APPS:
+     urlpatterns += [
+-        url(r'coverage_context', include('openedx.testing.coverage_context_listener.urls'))
++        url(
++            r"coverage_context",
++            include("openedx.testing.coverage_context_listener.urls"),
++        )
+     ]
+ 
+ urlpatterns.append(
+     url(
+-        r'^api/learning_sequences/',
++        r"^api/learning_sequences/",
+         include(
+-            ('openedx.core.djangoapps.content.learning_sequences.urls', 'learning_sequences'),
+-            namespace='learning_sequences'
++            (
++                "openedx.core.djangoapps.content.learning_sequences.urls",
++                "learning_sequences",
++            ),
++            namespace="learning_sequences",
+         ),
+     ),
+ )
+@@ -984,10 +1085,23 @@ urlpatterns.extend(get_plugin_url_patterns(ProjectType.LMS))
+ 
+ # Course Home API urls
+ urlpatterns += [
+-    url(r'^api/course_home/', include('lms.djangoapps.course_home_api.urls')),
++    url(r"^api/course_home/", include("lms.djangoapps.course_home_api.urls")),
+ ]
+ 
+ # Course Experience API urls
+ urlpatterns += [
+-    url(r'^api/course_experience/', include('openedx.features.course_experience.api.v1.urls')),
++    url(
++        r"^api/course_experience/",
++        include("openedx.features.course_experience.api.v1.urls"),
++    ),
++]
++
++urlpatterns += [
++    url(
++        r"^api/jupyter/",
++        include(
++            "jupyter_notebook_xblock.rest.urls",
++            namespace="jupyter_notebook_xblock",
++        ),
++    ),
+ ]

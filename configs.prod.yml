@@ -1,0 +1,247 @@
+name: open-edx-prod-configs
+version: 0.1.0
+
+config:
+  set:
+    # set default language used in LMS and CMS
+    LANGUAGE_CODE: en
+
+    # Overwrite `tutor` CONTACT_EMAIL config
+    CONTACT_EMAIL: contact@openedx.com
+    RUN_SMTP: false
+    SMTP_HOST:
+    SMTP_PASSWORD:
+    SMTP_PORT: 465
+    SMTP_USERNAME: contact@openedx.com
+    SMTP_USE_TLS: false
+    SMTP_USE_SSL: true
+
+    # set number of worker processes
+    OPENEDX_CMS_UWSGI_WORKERS: 2
+    OPENEDX_LMS_UWSGI_WORKERS: 2
+
+patches:
+  openedx-common-settings: |
+    ###################################################
+    # SITES
+    ###################################################
+
+    # Mailing address
+    CONTACT_MAILING_ADDRESS = 'contact@openedx.com'
+
+    # Show the language selector in the footer
+    FEATURES['SHOW_HEADER_LANGUAGE_SELECTOR'] = False
+    FEATURES['SHOW_FOOTER_LANGUAGE_SELECTOR'] = True
+
+    ###################################################
+    # CERTIFICATE
+    ###################################################
+
+    # Set default course mode to 'Honor' to enable creating certificate.
+    COURSE_MODE_DEFAULTS = {
+        'name': 'Honor',
+        'slug': 'honor',
+        'bulk_sku': None,
+        'currency': 'usd',
+        'description': None,
+        'expiration_datetime': None,
+        'min_price': 0,
+        'sku': None,
+        'suggested_prices': ''
+    }
+
+    # Languages supported for custom course certificate templates
+    CERTIFICATE_TEMPLATE_LANGUAGES = {
+        'en': 'English',
+        'ja-jp': 'Japanese',
+    }
+
+    # Certificates Web/HTML Views
+    FEATURES['CERTIFICATES_HTML_VIEW'] = True
+
+    ###################################################
+    # COURSE FEATURES
+    ###################################################
+
+    # Enable course Licensing
+    FEATURES['LICENSING'] = True
+
+    # Enable special exams
+    FEATURES['ENABLE_SPECIAL_EXAMS'] = True
+
+    # Course visibility
+    COURSE_CATALOG_VISIBILITY_PERMISSION = "see_in_catalog"
+    COURSE_ABOUT_VISIBILITY_PERMISSION = "see_about_page"
+
+    # TODO: Social media sharing
+    # SOCIAL_SHARING_SETTINGS['CUSTOM_COURSE_URLS'] = True
+
+    # TODO: Discussion digest emails subscription
+    # FEATURES['ENABLE_DISCUSSION_HOME_PANEL'] = True
+
+    ###################################################
+    # SECURITY
+    ###################################################
+
+    # Password policy settings
+    AUTH_PASSWORD_VALIDATORS = [
+        {
+            'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+        },
+        {
+            'NAME': 'common.djangoapps.util.password_policy_validators.MinimumLengthValidator',
+            'OPTIONS': {
+                'min_length': 6,
+            }
+        },
+        {
+            'NAME': 'common.djangoapps.util.password_policy_validators.MaximumLengthValidator',
+            'OPTIONS': {
+                'max_length': 75,
+            }
+        },
+        {
+            'NAME': 'common.djangoapps.util.password_policy_validators.NumericValidator',
+            'OPTIONS': {
+                'min_numeric': 1,
+            }
+        },
+    ]
+
+    # Enable Third Party Authentication
+    FEATURES['ENABLE_THIRD_PARTY_AUTH'] = True
+
+    # Jupyter Notebook XBlock
+    INSTALLED_APPS.append("jupyter_notebook_xblock")
+
+    ###################################################
+    # PRODUCTION
+    ###################################################
+
+    # Config Sentry
+    import sentry_sdk
+    from sentry_sdk.integrations.redis import RedisIntegration
+    from sentry_sdk.integrations.django import DjangoIntegration
+    from sentry_sdk.integrations.celery import CeleryIntegration
+
+    # TODO: Enter sentry dsn
+    sentry_sdk.init(
+        dsn='',
+        # FIXME: Sentry Bottle - py2neo 0.13-dev
+        # https://discuss.openedx.org/t/sentry-integration-and-the-latest-py2neo-issue/4633
+        auto_enabling_integrations=False,
+        integrations=[RedisIntegration(), DjangoIntegration(), CeleryIntegration()],
+        traces_sample_rate=1.0,
+        environment='production',
+        send_default_pii=True
+    )
+
+  openedx-lms-common-settings: |
+    ###################################################
+    # SITES
+    ###################################################
+
+    # Setting for overriding default filtering facets for Course discovery
+    # Available facets: org, language, modes
+    COURSE_DISCOVERY_FILTERS = ['org', 'language']
+    COURSE_DISCOVERY_MEANINGS = {
+      "org": {
+        "name": "Organization",
+      },
+      "language": {
+        "name": "Language",
+        "terms": {
+          "en": "English",
+          "ja": "Japanese",
+        },
+      },
+      "modes": {
+        "name": "Course Type",
+        "terms": {
+          "honor": "Honor",
+          "verified": "Verified",
+        },
+      },
+    }
+
+    # Registration extra fields
+    REGISTRATION_EXTRA_FIELDS = {
+        'confirm_email': 'hidden',
+        'level_of_education': 'optional',
+        'gender': 'optional',
+        'year_of_birth': 'optional',
+        'mailing_address': 'hidden',
+        'goals': 'optional',
+        'honor_code': 'hidden',
+        'terms_of_service': 'hidden',
+        'city': 'hidden',
+        'country': 'required',
+    }
+
+    # Require browser version at least 3 versions behind latest
+    FEATURES['UNSUPPORTED_BROWSER_ALERT_VERSIONS'] = '{i:-3,f:-3,o:-3,s:-3,c:-3}'
+
+    ###################################################
+    # COURSE FEATURES
+    ###################################################
+
+    # Disable Dashboard search feature (search in enrolled courses)
+    FEATURES['ENABLE_DASHBOARD_SEARCH'] = False
+
+    # Enable Courseware search feature (search in a course)
+    FEATURES['ENABLE_COURSEWARE_SEARCH'] = True
+    FEATURES['ENABLE_COURSEWARE_SEARCH_FOR_COURSE_STAFF'] = True
+
+    # Social media sharing
+    SOCIAL_SHARING_SETTINGS['DASHBOARD_FACEBOOK'] = True
+    SOCIAL_SHARING_SETTINGS['DASHBOARD_TWITTER'] = True
+    SOCIAL_SHARING_SETTINGS['CERTIFICATE_FACEBOOK'] = True
+    SOCIAL_SHARING_SETTINGS['CERTIFICATE_TWITTER'] = True
+    SOCIAL_SHARING_SETTINGS['CERTIFICATE_FACEBOOK_TEXT'] = ''
+    SOCIAL_SHARING_SETTINGS['CERTIFICATE_TWITTER_TEXT'] = ''
+    SOCIAL_SHARING_SETTINGS['DASHBOARD_TWITTER_TEXT'] = ''
+
+    # TODO: Enable discussion digest emails
+    # FEATURES['ENABLE_DISCUSSION_EMAIL_DIGEST'] = True
+
+    ###################################################
+    # SECURITY
+    ###################################################
+
+    # TODO: Enter google-oauth2 secret
+    # Enable Third Party Authentication
+    SOCIAL_AUTH_OAUTH_SECRETS = {
+        "google-oauth2": "",
+    }
+
+  openedx-cms-common-settings: |
+    ###################################################
+    # SITES
+    ###################################################
+
+    # Set email address for studio staff, e.g. to request course creation
+    FEATURES['STUDIO_REQUEST_EMAIL'] = 'contact@openedx.com'
+
+    ###################################################
+    # COURSE FEATURES
+    ###################################################
+
+    # Enable storing custom data about a course that can be read from themes
+    FEATURES['ENABLE_OTHER_COURSE_SETTINGS'] = True
+
+  openedx-dockerfile-pre-assets: |
+    # Patch lms/urls.py and cms/urls.py for jupyter_notebook_xblock
+    # in Open edX tags/open-release/koa.3
+    RUN curl https://raw.githubusercontent.com/naiwaaa/edx-configuration/refs/heads/main/patch_urls_for_jupyter_notebook_xblock | git apply -v -
+
+  openedx-lms-production-settings: |
+    ALLOWED_HOSTS.extend([
+        'openedx.online',
+        'www.openedx.online',
+    ])
+
+  openedx-cms-production-settings: |
+    ALLOWED_HOSTS.extend([
+        'openedx.online',
+        'www.openedx.online',
+    ])
